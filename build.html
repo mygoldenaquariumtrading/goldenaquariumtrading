@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d14">
+<meta name="theme-color" content="#020812">
 
 <title>Build Your Aquarium | Golden Aquarium Trading</title>
 
@@ -16,10 +16,7 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 .builder-page {
     min-height: 100vh;
@@ -38,51 +35,39 @@
     margin: 0 auto;
 }
 
-/* =================================
-   FLOATING LIQUID GLASS NAVIGATION
-================================= */
+/* FLOATING LIQUID GLASS NAVIGATION */
 
 .builder-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-
     width: 94%;
     margin: 0 auto 65px;
     padding: 17px 25px;
-
     position: fixed;
     top: 18px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-
     overflow: hidden;
     border-radius: 35px;
-
-    background:
-        linear-gradient(
-            125deg,
-            rgba(255,255,255,0.15),
-            rgba(255,255,255,0.045) 38%,
-            rgba(217,180,95,0.09) 75%,
-            rgba(255,255,255,0.055)
-        );
-
+    background: linear-gradient(
+        125deg,
+        rgba(255,255,255,0.15),
+        rgba(255,255,255,0.045) 38%,
+        rgba(217,180,95,0.09) 75%,
+        rgba(255,255,255,0.055)
+    );
     border: 1px solid rgba(255,255,255,0.24);
-
     backdrop-filter: blur(35px) saturate(190%);
     -webkit-backdrop-filter: blur(35px) saturate(190%);
-
     box-shadow:
         0 15px 40px rgba(0,0,0,0.30),
         0 3px 12px rgba(255,255,255,0.035),
         inset 0 1px 2px rgba(255,255,255,0.30),
         inset 0 -2px 5px rgba(0,0,0,0.12);
 }
-
-/* Upper glass reflection */
 
 .builder-header::before {
     content: "";
@@ -91,7 +76,6 @@
     left: 8%;
     width: 84%;
     height: 1px;
-
     background: linear-gradient(
         90deg,
         transparent,
@@ -99,11 +83,8 @@
         rgba(255,255,255,0.18),
         transparent
     );
-
     pointer-events: none;
 }
-
-/* Soft glass shine */
 
 .builder-header::after {
     content: "";
@@ -112,14 +93,12 @@
     left: -25%;
     width: 45%;
     height: 220%;
-
     background: linear-gradient(
         110deg,
         transparent,
         rgba(255,255,255,0.055),
         transparent
     );
-
     transform: rotate(15deg);
     pointer-events: none;
 }
@@ -149,47 +128,36 @@
     text-shadow: 0 0 15px rgba(217,180,95,0.25);
 }
 
-/* =================================
-   PREMIUM BACK TO HOME BUTTON
-================================= */
+/* PREMIUM BACK TO HOME BUTTON */
 
 .builder-header .back-link {
     position: relative;
     z-index: 2;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-
     padding: 10px 17px;
-
     color: #f1d99e;
     text-decoration: none;
     white-space: nowrap;
-
     font-family: "DM Sans", sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 1px;
-
     border: 1px solid rgba(230,199,121,0.35);
     border-radius: 30px;
-
     background: linear-gradient(
         135deg,
         rgba(255,255,255,0.12),
         rgba(217,180,95,0.055),
         rgba(255,255,255,0.025)
     );
-
     backdrop-filter: blur(18px) saturate(170%);
     -webkit-backdrop-filter: blur(18px) saturate(170%);
-
     box-shadow:
         0 5px 18px rgba(0,0,0,0.18),
         inset 0 1px 1px rgba(255,255,255,0.17);
-
     transition:
         color 0.35s ease,
         border-color 0.35s ease,
@@ -202,36 +170,27 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: 25px;
     height: 25px;
-
     border-radius: 50%;
-
     color: #f4d995;
-
     background: rgba(217,180,95,0.13);
     border: 1px solid rgba(230,199,121,0.25);
-
     font-size: 15px;
-
     transition: 0.35s ease;
 }
 
 .builder-header .back-link:hover {
     color: #fff4d7;
     border-color: rgba(240,211,145,0.75);
-
     background: linear-gradient(
         135deg,
         rgba(255,255,255,0.19),
         rgba(217,180,95,0.13)
     );
-
     box-shadow:
         0 8px 25px rgba(217,180,95,0.13),
         inset 0 1px 2px rgba(255,255,255,0.25);
-
     transform: translateY(-2px);
 }
 
@@ -244,9 +203,7 @@
     transform: scale(0.97);
 }
 
-/* =================================
-   INTRODUCTION
-================================= */
+/* INTRODUCTION */
 
 .builder-intro {
     text-align: center;
@@ -278,28 +235,22 @@
     margin: 0 auto;
 }
 
-/* =================================
-   GLASS ENQUIRY CARD
-================================= */
+/* GLASS ENQUIRY CARD */
 
 .enquiry-form {
     position: relative;
     overflow: hidden;
-
     background: linear-gradient(
         145deg,
         rgba(255,255,255,0.075),
         rgba(255,255,255,0.025) 50%,
         rgba(217,180,95,0.045)
     );
-
     border: 1px solid rgba(217,180,95,0.28);
     border-radius: 20px;
     padding: 38px;
-
     backdrop-filter: blur(28px) saturate(160%);
     -webkit-backdrop-filter: blur(28px) saturate(160%);
-
     box-shadow:
         0 25px 65px rgba(0,0,0,0.30),
         inset 0 1px 2px rgba(255,255,255,0.12),
@@ -313,20 +264,16 @@
     left: 8%;
     width: 84%;
     height: 1px;
-
     background: linear-gradient(
         90deg,
         transparent,
         rgba(255,255,255,0.35),
         transparent
     );
-
     pointer-events: none;
 }
 
-.field {
-    margin-bottom: 25px;
-}
+.field { margin-bottom: 25px; }
 
 .field label {
     display: block;
@@ -337,9 +284,7 @@
     margin-bottom: 12px;
 }
 
-/* =================================
-   MAGNIFIED GLASS FIELDS
-================================= */
+/* MAGNIFIED GLASS FIELDS */
 
 .field input,
 .field select,
@@ -347,32 +292,24 @@
     display: block;
     width: 100%;
     padding: 17px 18px;
-
     color: #fff8e9;
-
     background: linear-gradient(
         135deg,
         rgba(255,255,255,0.13),
         rgba(255,255,255,0.035) 45%,
         rgba(217,180,95,0.065)
     );
-
     border: 1px solid rgba(255,255,255,0.23);
     border-radius: 11px;
-
     outline: none;
-
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
-
     backdrop-filter: blur(25px) saturate(180%);
     -webkit-backdrop-filter: blur(25px) saturate(180%);
-
     box-shadow:
         inset 0 1px 2px rgba(255,255,255,0.19),
         inset 0 -1px 2px rgba(255,255,255,0.04),
         0 9px 28px rgba(0,0,0,0.19);
-
     transition:
         border-color 0.35s ease,
         background 0.35s ease,
@@ -390,18 +327,15 @@
 .field select:focus,
 .field textarea:focus {
     border-color: rgba(230,199,121,0.90);
-
     background: linear-gradient(
         135deg,
         rgba(255,255,255,0.17),
         rgba(217,180,95,0.09)
     );
-
     box-shadow:
         0 0 0 3px rgba(217,180,95,0.10),
         0 10px 30px rgba(0,0,0,0.22),
         inset 0 1px 3px rgba(255,255,255,0.22);
-
     transform: translateY(-1px);
 }
 
@@ -427,9 +361,7 @@
     line-height: 1.7;
 }
 
-/* =================================
-   GOLD BUTTON
-================================= */
+/* GOLD BUTTON */
 
 .form-actions {
     display: flex;
@@ -442,28 +374,21 @@
 .form-actions button {
     width: 100%;
     padding: 17px 22px;
-
     border: 1px solid #e3c477;
     border-radius: 6px;
-
     background: linear-gradient(
         110deg,
         #f3dfaa,
         #d9b45f,
         #a77b35
     );
-
     color: #080d14;
-
     font-family: "DM Sans", sans-serif;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 2.2px;
-
     cursor: pointer;
-
     box-shadow: 0 8px 25px rgba(217,180,95,0.12);
-
     transition: 0.3s ease;
 }
 
@@ -473,16 +398,11 @@
     box-shadow: 0 10px 30px rgba(217,180,95,0.25);
 }
 
-.form-actions .back-link {
-    font-size: 12px;
-}
+.form-actions .back-link { font-size: 12px; }
 
-/* =================================
-   MOBILE RESPONSIVENESS
-================================= */
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
-
     .builder-page {
         padding: 24px 14px 50px;
     }
@@ -495,9 +415,7 @@
         border-radius: 30px;
     }
 
-    .builder-brand {
-        gap: 9px;
-    }
+    .builder-brand { gap: 9px; }
 
     .builder-brand span {
         font-size: 11px;
@@ -545,38 +463,33 @@
         transition: none;
     }
 }
-
 </style>
 </head>
 
 <body>
 
 <main class="builder-page">
-
     <div class="builder-wrap">
 
         <header class="builder-header">
-
             <div class="builder-brand">
 
+                <!-- CORRECTED LOGO PATH -->
                 <img src="ga-mark-transparent.png" alt="Golden Aquarium Trading logo">
 
                 <span>
                     GOLDEN<br>
                     AQUARIUM TRADING
                 </span>
-
             </div>
 
             <a href="index.html" class="back-link">
                 <span class="back-arrow">←</span>
                 <span>BACK TO HOME</span>
             </a>
-
         </header>
 
         <section class="builder-intro">
-
             <div class="eyebrow">Your vision, our craft</div>
 
             <h1>Let's create your underwater world.</h1>
@@ -585,7 +498,6 @@
                 Tell us a little about the aquarium you have in mind.
                 Our team will get in touch to discuss your ideas.
             </p>
-
         </section>
 
         <form class="enquiry-form" id="enquiryForm">
@@ -626,7 +538,6 @@
             </div>
 
             <div class="form-actions">
-
                 <button type="submit">
                     SEND ENQUIRY
                 </button>
@@ -634,21 +545,16 @@
                 <a href="index.html" class="back-link">
                     Return to homepage
                 </a>
-
             </div>
 
         </form>
-
     </div>
-
 </main>
 
 <script>
-
 const enquiryForm = document.getElementById("enquiryForm");
 
 enquiryForm.addEventListener("submit", function(event) {
-
     event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
@@ -672,9 +578,7 @@ enquiryForm.addEventListener("submit", function(event) {
     window.location.href =
         "mailto:hello@goldenaquariumtrading.com?subject=" +
         subject + "&body=" + body;
-
 });
-
 </script>
 
 </body>
