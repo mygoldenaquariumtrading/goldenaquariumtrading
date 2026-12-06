@@ -147,7 +147,7 @@ button {
     z-index: 1;
 }
 
-/* NEW GOLDEN AQUARIUM BRAND */
+/* NEW BRAND IDENTITY */
 
 .brand {
     display: flex;
@@ -157,28 +157,68 @@ button {
 }
 
 .brand img {
-    width: 49px;
-    height: 49px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
     display: block;
 }
 
 .brand-name {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 16px;
+
     font-family: 'Cinzel', Georgia, serif;
     font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.15;
+
     color: var(--gold-light);
     white-space: nowrap;
 }
 
+/* GOLDEN SIDE LINES */
+
+.brand-name::before,
+.brand-name::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+
+    width: 12px;
+    height: 1px;
+
+    background: var(--gold-light);
+    opacity: .9;
+}
+
+.brand-name::before {
+    left: 0;
+}
+
+.brand-name::after {
+    right: 0;
+}
+
+/* AQUARIUM SECOND LINE */
+
 .brand-name span {
     display: block;
+
+    margin-top: 4px;
+
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: var(--muted);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 4px;
+
+    color: var(--gold-light);
 }
 
 /* NAVIGATION LINKS */
@@ -641,25 +681,31 @@ footer strong {
         -webkit-backdrop-filter: blur(18px) saturate(100%);
     }
 
-    /* MOBILE BRAND */
-
     .brand {
-        gap: 10px;
+        gap: 9px;
     }
 
     .brand img {
-        width: 41px;
-        height: 41px;
+        width: 39px;
+        height: 39px;
     }
 
     .brand-name {
         font-size: 12px;
-        letter-spacing: 1.5px;
+        letter-spacing: 1px;
+        padding: 0 14px;
+    }
+
+    .brand-name::before,
+    .brand-name::after {
+        top: 5.5px;
+        width: 10px;
     }
 
     .brand-name span {
-        font-size: 9px;
-        letter-spacing: 2.5px;
+        font-size: 7px;
+        letter-spacing: 3.5px;
+        margin-top: 3px;
     }
 
     /* PREMIUM MOBILE DROPDOWN */
@@ -793,6 +839,7 @@ footer strong {
         top: 83%;
         left: 12%;
     }
+
 }
 
 /* REDUCED MOTION */
@@ -808,4 +855,5 @@ footer strong {
     *::after {
         transition-duration: .01ms !important;
     }
+
 }
