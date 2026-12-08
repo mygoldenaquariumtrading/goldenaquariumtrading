@@ -1,186 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
+<!DOCTYPE html><html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080d14">
+    <meta name="theme-color" content="#080d14"><title>Golden Aquarium Trading | Rare Fish & Luxury Aquariums</title>
 
-    <title>Golden Aquarium Trading | Rare Fish & Luxury Aquariums</title>
+<meta name="description" content="Discover rare ornamental fish and beautifully designed luxury aquariums at Golden Aquarium Trading.">
 
-    <meta name="description" content="Discover rare ornamental fish and beautifully designed luxury aquariums at Golden Aquarium Trading.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 
-    <link rel="stylesheet" href="style.css">
-</head>
+</head><body><div id="water"></div>
 
-<body>
+<!-- NAVIGATION -->
 
-    <div id="water"></div>
+<header class="nav">
 
-    <!-- NAVIGATION -->
+    <a href="#" class="brand">
+        <img src="images/ga-mark.png" alt="Golden Aquarium emblem">
 
-    <header class="nav">
+        <span class="brand-name">
+            GOLDEN
+            <span>AQUARIUM TRADING</span>
+        </span>
+    </a>
 
-        <a href="#" class="brand">
-            <img src="ga-mark-transparent.png" alt="Golden Aquarium emblem">
+    <nav class="nav-links" id="navLinks">
+        <a href="#">Home</a>
+        <a href="#promise">Our Promise</a>
+        <a href="#aquariums">Aquariums</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-            <span class="brand-name">
-                GOLDEN
-                <span>AQUARIUM TRADING</span>
-            </span>
+    <div class="nav-actions">
+        <a href="mailto:hello@goldenaquariumtrading.com">Enquire</a>
+
+        <a class="nav-signup" href="mailto:hello@goldenaquariumtrading.com?subject=Enquiry">
+            Get in touch
         </a>
+    </div>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="#">Home</a>
-            <a href="#promise">Our Promise</a>
-            <a href="#aquariums">Aquariums</a>
-            <a href="#contact">Contact</a>
-        </nav>
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navLinks"
+    >
 
-        <div class="nav-actions">
-            <a href="mailto:hello@goldenaquariumtrading.com">Enquire</a>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
 
-            <a class="nav-signup" href="mailto:hello@goldenaquariumtrading.com?subject=Enquiry">
-                Get in touch
-            </a>
-        </div>
+    </button>
 
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            aria-label="Open navigation"
-            aria-expanded="false"
-            aria-controls="navLinks"
-        >
-
-            <span class="menu-line"></span>
-            <span class="menu-line"></span>
-
-        </button>
-
-    </header>
+</header>
 
 
-    <!-- HERO -->
+<!-- HERO -->
 
-    <main>
+<main>
 
-        <section class="hero">
+    <section class="hero">
 
-            <div class="fish-layer" id="fishLayer"></div>
+        <div class="fish-layer" id="fishLayer"></div>
 
-            <div class="hero-content">
+        <div class="hero-content">
 
-                <p class="eyebrow">Rare fish · Luxury aquariums</p>
+            <p class="eyebrow">Rare fish · Luxury aquariums</p>
 
-                <h1>
-                    Golden
-                    <span>Aquarium</span>
-                    Trading
-                </h1>
+            <h1>
+                Golden
+                <span>Aquarium</span>
+                Trading
+            </h1>
 
-                <div class="hero-line"></div>
+            <div class="hero-line"></div>
 
-                <p class="hero-description">
-                    Rare ornamental fish, thoughtfully sourced
-                    and delivered with care. Discover a world
-                    where aquatic beauty meets exceptional quality.
-                </p>
-
-                <div class="build-wrap">
-
-                    <a href="build.html" class="build-button">
-                        <span>BUILD YOURS NOW</span>
-                        <span class="build-arrow">→</span>
-                    </a>
-
-                </div>
-
-                <p class="scroll-note">A world beneath the surface</p>
-
-            </div>
-
-        </section>
-
-
-        <!-- PROMISE -->
-
-        <section class="section" id="promise">
-
-            <div class="section-inner">
-
-                <p class="section-label">The Golden Standard</p>
-
-                <h2>Quality in every detail.</h2>
-
-                <p class="section-intro">
-                    From careful sourcing to the final delivery,
-                    every detail matters when it comes to the
-                    wellbeing and beauty of your aquatic world.
-                </p>
-
-                <div class="promise-grid">
-
-                    <article class="promise-card">
-
-                        <div class="card-number">01</div>
-
-                        <h3>Sourced by eye</h3>
-
-                        <p>
-                            Every selection begins with an appreciation
-                            for quality, character and natural beauty.
-                        </p>
-
-                    </article>
-
-
-                    <article class="promise-card">
-
-                        <div class="card-number">02</div>
-
-                        <h3>Settled with care</h3>
-
-                        <p>
-                            Thoughtful handling and attention to
-                            fish wellbeing throughout the process.
-                        </p>
-
-                    </article>
-
-
-                    <article class="promise-card">
-
-                        <div class="card-number">03</div>
-
-                        <h3>Delivered with care</h3>
-
-                        <p>
-                            A careful approach to getting your
-                            aquatic selections safely to you.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- FINAL CTA -->
-
-        <section class="final-cta" id="aquariums">
-
-            <p class="section-label">Build something exceptional</p>
-
-            <h2>Your aquarium,<br>designed with you.</h2>
-
-            <p>
-                Begin with an idea. Create an aquatic world of your own.
+            <p class="hero-description">
+                Rare ornamental fish, thoughtfully sourced
+                and delivered with care. Discover a world
+                where aquatic beauty meets exceptional quality.
             </p>
 
             <div class="build-wrap">
@@ -192,33 +90,127 @@
 
             </div>
 
-        </section>
+            <p class="scroll-note">A world beneath the surface</p>
 
-    </main>
+        </div>
+
+    </section>
 
 
-    <!-- FOOTER -->
+    <!-- PROMISE -->
 
-    <footer id="contact">
+    <section class="section" id="promise">
 
-        <strong>GOLDEN AQUARIUM TRADING</strong>
+        <div class="section-inner">
+
+            <p class="section-label">The Golden Standard</p>
+
+            <h2>Quality in every detail.</h2>
+
+            <p class="section-intro">
+                From careful sourcing to the final delivery,
+                every detail matters when it comes to the
+                wellbeing and beauty of your aquatic world.
+            </p>
+
+            <div class="promise-grid">
+
+                <article class="promise-card">
+
+                    <div class="card-number">01</div>
+
+                    <h3>Sourced by eye</h3>
+
+                    <p>
+                        Every selection begins with an appreciation
+                        for quality, character and natural beauty.
+                    </p>
+
+                </article>
+
+
+                <article class="promise-card">
+
+                    <div class="card-number">02</div>
+
+                    <h3>Settled with care</h3>
+
+                    <p>
+                        Thoughtful handling and attention to
+                        fish wellbeing throughout the process.
+                    </p>
+
+                </article>
+
+
+                <article class="promise-card">
+
+                    <div class="card-number">03</div>
+
+                    <h3>Delivered with care</h3>
+
+                    <p>
+                        A careful approach to getting your
+                        aquatic selections safely to you.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+
+    <section class="final-cta" id="aquariums">
+
+        <p class="section-label">Build something exceptional</p>
+
+        <h2>Your aquarium,<br>designed with you.</h2>
 
         <p>
-            Rare ornamental fish · Luxury aquariums
+            Begin with an idea. Create an aquatic world of your own.
         </p>
 
-        <p>
-            <a href="mailto:hello@goldenaquariumtrading.com">
-                hello@goldenaquariumtrading.com
+        <div class="build-wrap">
+
+            <a href="build.html" class="build-button">
+                <span>BUILD YOURS NOW</span>
+                <span class="build-arrow">→</span>
             </a>
-        </p>
 
-        <p>© 2026 Golden Aquarium Trading. All rights reserved.</p>
+        </div>
 
-    </footer>
+    </section>
+
+</main>
 
 
-    <script src="script.js"></script>
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <strong>GOLDEN AQUARIUM TRADING</strong>
+
+    <p>
+        Rare ornamental fish · Luxury aquariums
+    </p>
+
+    <p>
+        <a href="mailto:hello@goldenaquariumtrading.com">
+            hello@goldenaquariumtrading.com
+        </a>
+    </p>
+
+    <p>© 2026 Golden Aquarium Trading. All rights reserved.</p>
+
+</footer>
+
+
+<script src="script.js"></script>
 
 </body>
 </html>
