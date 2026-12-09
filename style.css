@@ -1,8 +1,10 @@
 :root {
     --navy: #080d14;
     --navy-light: #111c27;
+
     --gold: #d9b45f;
     --gold-light: #f3dfaa;
+
     --pearl: #f5f0e5;
     --muted: #b7bdc5;
 }
@@ -16,12 +18,20 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 110px;
 }
 
 body {
-    background: var(--navy);
+    position: relative;
+    isolation: isolate;
+
+    min-height: 100vh;
+
+    background: #080d14;
     color: var(--pearl);
-    font-family: Arial, Helvetica, sans-serif;
+
+    font-family: "DM Sans", Arial, sans-serif;
+
     overflow-x: hidden;
 }
 
@@ -35,29 +45,30 @@ button {
 }
 
 /* =================================
-MIDNIGHT PEARL BACKGROUND
+   MIDNIGHT PEARL BACKGROUND
 ================================= */
 
 #water {
     position: fixed;
     inset: 0;
-    z-index: -2;
-    overflow: hidden;
+
+    z-index: -1;
+    pointer-events: none;
 
     background:
         radial-gradient(
-            ellipse at 50% 30%,
-            rgba(225,226,222,.13),
+            ellipse at 50% 25%,
+            rgba(225,226,222,.10),
             transparent 48%
         ),
         radial-gradient(
-            ellipse at 78% 18%,
-            rgba(190,195,198,.075),
+            ellipse at 85% 15%,
+            rgba(190,195,198,.045),
             transparent 42%
         ),
         radial-gradient(
-            ellipse at 12% 78%,
-            rgba(160,170,178,.07),
+            ellipse at 10% 80%,
+            rgba(160,170,178,.045),
             transparent 48%
         ),
         linear-gradient(
@@ -65,112 +76,91 @@ MIDNIGHT PEARL BACKGROUND
             #080d14 0%,
             #111c27 45%,
             #0b121b 75%,
-            #070b11 100%
+            #080d14 100%
         );
 }
 
-#water::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        115deg,
-        transparent 20%,
-        rgba(255,255,255,.035) 50%,
-        transparent 75%
-    );
-}
-
 /* =================================
-CLEAR GLASS NAVIGATION
+   NAVIGATION
 ================================= */
 
 .nav {
     position: fixed;
     top: 20px;
     left: 50%;
+
     transform: translateX(-50%);
 
     width: min(1100px, calc(100% - 36px));
-    min-height: 76px;
+    min-height: 82px;
+
     padding: 0 25px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
 
     z-index: 100;
-    isolation: isolate;
 
     border: 1px solid rgba(255,255,255,.20);
-    background: rgba(255,255,255,.018);
 
-    backdrop-filter: blur(18px) saturate(100%);
-    -webkit-backdrop-filter: blur(18px) saturate(100%);
+    background: rgba(15,24,35,.72);
 
-    border-radius: 22px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-radius: 23px;
 
     box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.18),
-        inset 0 -1px 1px rgba(255,255,255,.035),
-        0 12px 45px rgba(0,0,0,.20);
+        inset 0 1px 1px rgba(255,255,255,.15),
+        0 12px 40px rgba(0,0,0,.25);
 }
 
 .nav::before {
     content: "";
+
     position: absolute;
     inset: 0;
+
     border-radius: inherit;
     pointer-events: none;
-    z-index: 0;
 
     background: linear-gradient(
         180deg,
-        rgba(255,255,255,.12),
-        rgba(255,255,255,.025) 25%,
+        rgba(255,255,255,.10),
         transparent 65%
     );
 }
 
-.nav::after {
-    content: "";
-    position: absolute;
-    inset: 1px;
-    border-radius: 21px;
-    pointer-events: none;
-    z-index: 0;
-
-    box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,.035);
-}
-
 .nav > * {
+    position: relative;
     z-index: 1;
 }
 
 /* =================================
-GOLDEN AQUARIUM BRANDING
+   GOLDEN AQUARIUM BRAND
 ================================= */
 
 .brand {
     display: flex;
     align-items: center;
+
     flex-shrink: 0;
 
-    padding-left: 65px;
     position: relative;
+
+    padding-left: 65px;
 }
 
 .brand img {
     position: absolute;
     left: 0;
 
-    width: 50px;
-    height: 50px;
+    width: 52px;
+    height: 52px;
 
     object-fit: contain;
+
     display: block;
 
     filter: drop-shadow(
@@ -181,13 +171,14 @@ GOLDEN AQUARIUM BRANDING
 .brand-lockup {
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
 
     color: var(--gold-light);
-    line-height: 1;
 
-    transform: translateY(4px);
+    line-height: 1;
+    transform: translateY(3px);
 }
 
 .brand-golden {
@@ -195,14 +186,17 @@ GOLDEN AQUARIUM BRANDING
     align-items: center;
     justify-content: center;
 
-    gap: 8px;
+    gap: 9px;
+
     white-space: nowrap;
 }
 
 .brand-main {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 24px;
+    font-family: "Cinzel", Georgia, serif;
+
+    font-size: 25px;
     font-weight: 700;
+
     letter-spacing: 1.8px;
     line-height: 1;
 
@@ -214,73 +208,60 @@ GOLDEN AQUARIUM BRANDING
 
     width: 28px;
     height: 1.5px;
+
     flex-shrink: 0;
 
     background: var(--gold-light);
+
     border-radius: 5px;
 
-    box-shadow: 0 0 8px rgba(217,180,95,.20);
+    box-shadow: 0 0 8px rgba(217,180,95,.2);
 }
 
 .brand-subtitle {
     display: block;
-    margin-top: 1px;
 
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 5px;
-    line-height: 1.2;
-
+    margin-top: 3px;
     padding-left: 5px;
 
-    color: var(--gold-light);
-    white-space: nowrap;
-}
+    font-family: "Cinzel", Georgia, serif;
 
-/* PREVIOUS BRAND COMPATIBILITY */
-
-.brand-name {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 15px;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 1.5px;
-    line-height: 1.5;
-    color: var(--gold-light);
-    white-space: nowrap;
-}
 
-.brand-name span {
-    display: block;
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 9px;
-    letter-spacing: 2.5px;
-    color: var(--muted);
+    letter-spacing: 5px;
+    line-height: 1.3;
+
+    color: var(--gold-light);
+
+    white-space: nowrap;
 }
 
 /* =================================
-UNIVERSAL GLASS MENU
+   MENU BUTTON
 ================================= */
 
 .menu-toggle {
     display: flex;
+
     flex-shrink: 0;
 
-    width: 46px;
-    height: 46px;
+    width: 47px;
+    height: 47px;
 
     align-items: center;
     justify-content: center;
     flex-direction: column;
+
     gap: 6px;
 
     border: 1px solid rgba(255,255,255,.20);
     border-radius: 15px;
 
-    background: rgba(255,255,255,.035);
+    background: rgba(255,255,255,.045);
 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 
     box-shadow:
         inset 0 1px 1px rgba(255,255,255,.12),
@@ -289,14 +270,14 @@ UNIVERSAL GLASS MENU
     cursor: pointer;
 
     transition:
-        background .3s ease,
-        border-color .3s ease,
-        transform .3s ease;
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease;
 }
 
 .menu-toggle:hover {
     border-color: rgba(243,223,170,.55);
-    background: rgba(255,255,255,.065);
+    background: rgba(255,255,255,.08);
 }
 
 .menu-toggle:active {
@@ -310,20 +291,16 @@ UNIVERSAL GLASS MENU
     height: 1.5px;
 
     border-radius: 5px;
+
     background: var(--gold-light);
 
-    transition:
-        transform .35s ease,
-        width .35s ease,
-        opacity .25s ease;
+    transition: transform .25s ease;
 }
 
 .menu-line:last-child {
     width: 12px;
     margin-left: 7px;
 }
-
-/* MENU ANIMATION */
 
 .menu-toggle.active .menu-line:first-child {
     transform: translateY(3.75px) rotate(45deg);
@@ -332,44 +309,36 @@ UNIVERSAL GLASS MENU
 .menu-toggle.active .menu-line:last-child {
     width: 19px;
     margin-left: 0;
+
     transform: translateY(-3.75px) rotate(-45deg);
 }
 
 /* =================================
-GLASS DROPDOWN MENU
+   DROPDOWN MENU
 ================================= */
 
 .nav-links {
     display: none;
 
     position: absolute;
+
     top: calc(100% + 12px);
     right: 0;
 
     width: min(320px, 100%);
+
     padding: 12px;
 
     border: 1px solid rgba(217,180,95,.32);
     border-radius: 19px;
 
-    background: linear-gradient(
-        145deg,
-        #14212d 0%,
-        #0b131d 55%,
-        #080d14 100%
-    );
-
-    backdrop-filter: blur(28px);
-    -webkit-backdrop-filter: blur(28px);
+    background: #101b27;
 
     box-shadow:
         inset 0 1px 1px rgba(255,255,255,.10),
-        inset 0 -1px 1px rgba(255,255,255,.025),
-        0 18px 45px rgba(0,0,0,.65);
+        0 18px 45px rgba(0,0,0,.55);
 
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
 
     z-index: 10;
 }
@@ -383,9 +352,11 @@ GLASS DROPDOWN MENU
     align-items: center;
 
     min-height: 55px;
+
     padding: 0 18px;
 
     color: #e9e5dc;
+
     font-size: 13px;
     font-weight: 500;
     letter-spacing: .7px;
@@ -394,9 +365,8 @@ GLASS DROPDOWN MENU
     border-radius: 9px;
 
     transition:
-        color .3s ease,
-        background .3s ease,
-        padding .3s ease;
+        color .2s ease,
+        background .2s ease;
 }
 
 .nav-links a:last-child {
@@ -406,20 +376,21 @@ GLASS DROPDOWN MENU
 .nav-links a:hover {
     color: var(--gold-light);
     background: rgba(217,180,95,.09);
-    padding-left: 24px;
 }
 
 /* =================================
-HERO
+   HERO
 ================================= */
 
 .hero {
     min-height: 100svh;
-    padding: 160px 24px 130px;
+
+    padding: 165px 24px 115px;
 
     display: flex;
     align-items: center;
     justify-content: center;
+
     text-align: center;
 
     position: relative;
@@ -427,65 +398,85 @@ HERO
 
 .hero-content {
     max-width: 850px;
+
     position: relative;
     z-index: 2;
 }
 
 .eyebrow {
     color: var(--gold);
-    font-size: 10px;
+
+    font-size: 11px;
     letter-spacing: 5px;
+
     text-transform: uppercase;
+
     margin-bottom: 28px;
 }
 
 .hero h1 {
     font-family: Georgia, "Times New Roman", serif;
+
     font-weight: 400;
+
     font-size: clamp(45px, 8vw, 100px);
+
     line-height: .98;
     letter-spacing: -3px;
+
     color: var(--pearl);
 }
 
 .hero h1 span {
     display: block;
+
     color: var(--gold-light);
+
     font-style: italic;
 }
 
+.hero-line {
+    width: 65px;
+    height: 1px;
+
+    background: var(--gold);
+
+    margin: 38px auto;
+
+    opacity: .85;
+}
+
 .hero-description {
-    max-width: 520px;
+    max-width: 550px;
+
     margin: 28px auto 0;
 
     color: var(--muted);
+
     font-size: 14px;
     line-height: 1.9;
-    letter-spacing: .3px;
-}
 
-.hero-line {
-    width: 55px;
-    height: 1px;
-    background: var(--gold);
-    margin: 35px auto;
-    opacity: .8;
+    letter-spacing: .3px;
 }
 
 .scroll-note {
     margin-top: 65px;
+
     font-size: 9px;
     letter-spacing: 4px;
+
     text-transform: uppercase;
-    color: rgba(220,230,240,.55);
+
+    color: rgba(220,230,240,.6);
 }
 
 /* =================================
-GLASS BUILD BUTTON
+   BUILD BUTTON
 ================================= */
 
 .build-wrap {
     margin-top: 44px;
+
     display: flex;
     justify-content: center;
 }
@@ -498,85 +489,56 @@ GLASS BUILD BUTTON
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     gap: 15px;
 
     min-width: 230px;
     min-height: 59px;
+
     padding: 0 29px;
 
     border-radius: 50px;
+
     border: 1px solid rgba(255,255,255,.35);
 
-    background: rgba(255,255,255,.025);
+    background: rgba(255,255,255,.035);
 
     box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.25),
-        inset 0 -1px 2px rgba(255,255,255,.04),
+        inset 0 1px 1px rgba(255,255,255,.20),
         0 12px 35px rgba(0,0,0,.22);
 
-    backdrop-filter: blur(14px) saturate(100%);
-    -webkit-backdrop-filter: blur(14px) saturate(100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 
     color: var(--pearl);
+
     font-size: 10px;
     font-weight: 600;
+
     letter-spacing: 3px;
 
     transition:
-        transform .35s ease,
-        border-color .35s ease,
-        box-shadow .35s ease;
-}
-
-.build-button::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-
-    background: linear-gradient(
-        110deg,
-        transparent 15%,
-        rgba(255,255,255,.17) 48%,
-        transparent 75%
-    );
-
-    transform: translateX(-120%);
-    transition: transform .8s ease;
-}
-
-.build-button::after {
-    content: "";
-    position: absolute;
-    top: 1px;
-    left: 12%;
-    width: 76%;
-    height: 1px;
-
-    background: rgba(255,255,255,.55);
-    filter: blur(1px);
-    opacity: .55;
-}
-
-.build-button:hover::before {
-    transform: translateX(120%);
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
 }
 
 .build-button:hover {
     transform: translateY(-3px);
+
     border-color: rgba(243,223,170,.8);
 
     box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.35),
-        0 16px 38px rgba(0,0,0,.30),
-        0 0 24px rgba(217,180,95,.10);
+        0 16px 38px rgba(0,0,0,.3),
+        0 0 24px rgba(217,180,95,.1);
 }
 
 .build-arrow {
     color: var(--gold-light);
+
     font-size: 17px;
-    transition: transform .3s ease;
+
+    transition: transform .25s ease;
 }
 
 .build-button:hover .build-arrow {
@@ -584,22 +546,28 @@ GLASS BUILD BUTTON
 }
 
 /* =================================
-FISH LAYER
+   FISH
 ================================= */
 
 .fish-layer {
     position: absolute;
     inset: 0;
+
     overflow: hidden;
+
     pointer-events: none;
     z-index: 1;
 }
 
 .fish {
     position: absolute;
+
     width: clamp(65px, 10vw, 125px);
+
     height: auto;
+
     opacity: .72;
+
     will-change: transform;
 
     filter: drop-shadow(
@@ -615,61 +583,79 @@ FISH LAYER
 .fish-two {
     top: 63%;
     right: 7%;
+
     width: clamp(55px, 8vw, 100px);
 }
 
 .fish-three {
     top: 78%;
     left: 25%;
+
     width: clamp(48px, 7vw, 85px);
 }
 
 /* =================================
-SECTIONS
+   PROMISE SECTION
 ================================= */
 
 .section {
     position: relative;
+
     padding: 120px 24px;
+
     text-align: center;
 }
 
 .section-inner {
     width: min(1050px, 100%);
+
     margin: auto;
 }
 
 .section-label {
     color: var(--gold);
+
     text-transform: uppercase;
+
     letter-spacing: 4px;
+
     font-size: 10px;
+
     margin-bottom: 20px;
 }
 
 .section h2 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Georgia, serif;
+
     font-size: clamp(34px, 5vw, 58px);
+
     font-weight: 400;
+
     line-height: 1.15;
 }
 
 .section-intro {
     color: var(--muted);
+
     font-size: 13px;
     line-height: 1.9;
+
     max-width: 530px;
+
     margin: 22px auto 0;
 }
 
 /* =================================
-PROMISE CARDS
+   PROMISE CARDS
 ================================= */
 
 .promise-grid {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
+
     gap: 18px;
+
     margin-top: 65px;
 }
 
@@ -677,6 +663,7 @@ PROMISE CARDS
     padding: 42px 25px;
 
     border: 1px solid rgba(255,255,255,.1);
+
     border-radius: 16px;
 
     background: linear-gradient(
@@ -688,41 +675,49 @@ PROMISE CARDS
     text-align: left;
 
     transition:
-        transform .3s ease,
-        border-color .3s ease;
+        transform .25s ease,
+        border-color .25s ease;
 }
 
 .promise-card:hover {
     transform: translateY(-5px);
+
     border-color: rgba(217,180,95,.4);
 }
 
 .card-number {
     color: var(--gold);
+
     font-family: Georgia, serif;
+
     font-size: 25px;
+
     margin-bottom: 28px;
 }
 
 .promise-card h3 {
     font-family: Georgia, serif;
+
     font-size: 21px;
     font-weight: 400;
+
     margin-bottom: 14px;
 }
 
 .promise-card p {
     color: var(--muted);
+
     font-size: 12px;
     line-height: 1.9;
 }
 
 /* =================================
-FINAL CTA
+   FINAL CTA
 ================================= */
 
 .final-cta {
     padding: 130px 24px;
+
     text-align: center;
 
     border-top: 1px solid rgba(255,255,255,.07);
@@ -730,77 +725,80 @@ FINAL CTA
 
     background: radial-gradient(
         ellipse at center,
-        rgba(220,220,215,.09),
+        rgba(220,220,215,.055),
         transparent 65%
     );
 }
 
 .final-cta h2 {
     font-family: Georgia, serif;
+
     font-size: clamp(36px, 6vw, 65px);
+
     font-weight: 400;
 }
 
 .final-cta p {
     color: var(--muted);
+
     font-size: 13px;
+
     margin-top: 18px;
 }
 
 /* =================================
-FOOTER
+   FOOTER
 ================================= */
 
 footer {
     padding: 45px 24px;
+
     text-align: center;
 
-    color: rgba(210,220,230,.5);
+    color: rgba(210,220,230,.65);
+
     font-size: 10px;
+
     letter-spacing: 1px;
     line-height: 2;
 }
 
 footer strong {
     color: var(--gold-light);
+
     font-family: Georgia, serif;
+
     font-size: 17px;
     font-weight: 400;
+
     letter-spacing: 2px;
 }
 
 /* =================================
-MOBILE RESPONSIVENESS
+   MOBILE
 ================================= */
 
 @media (max-width: 760px) {
 
     .nav {
         top: 12px;
+
         width: calc(100% - 24px);
-        min-height: 72px;
-        padding: 0 13px;
+
+        min-height: 74px;
+
+        padding: 0 14px;
+
         border-radius: 20px;
-
-        background: rgba(255,255,255,.018);
-
-        backdrop-filter: blur(18px) saturate(100%);
-        -webkit-backdrop-filter: blur(18px) saturate(100%);
     }
 
-    /* MOBILE BRAND */
-
     .brand {
-        padding-left: 51px;
+        padding-left: 49px;
     }
 
     .brand img {
-        width: 40px;
-        height: 40px;
-    }
-
-    .brand-lockup {
-        transform: translateY(3px);
+        width: 41px;
+        height: 41px;
     }
 
     .brand-golden {
@@ -808,48 +806,37 @@ MOBILE RESPONSIVENESS
     }
 
     .brand-main {
-        font-size: 21px;
-        letter-spacing: 1.6px;
+        font-size: 20px;
+        letter-spacing: 1.4px;
     }
 
     .brand-rule {
-        width: 21px;
-        height: 1px;
+        width: 19px;
     }
 
     .brand-subtitle {
-        margin-top: 1px;
         font-size: 8px;
-        letter-spacing: 4px;
-        line-height: 1.2;
+        letter-spacing: 3.8px;
         padding-left: 4px;
     }
 
-    /* MOBILE DROPDOWN */
-
     .nav-links {
-        top: 79px;
+        top: 86px;
         left: 0;
         right: 0;
+
         width: 100%;
     }
 
-    .nav-links a {
-        min-height: 55px;
-    }
-
-    /* MOBILE MENU BUTTON */
-
     .menu-toggle {
-        width: 43px;
-        height: 43px;
+        width: 44px;
+        height: 44px;
     }
-
-    /* HERO */
 
     .hero {
         min-height: 95svh;
-        padding-top: 140px;
+
+        padding-top: 145px;
         padding-bottom: 100px;
     }
 
@@ -859,18 +846,18 @@ MOBILE RESPONSIVENESS
 
     .hero-description {
         font-size: 12px;
-        max-width: 330px;
+        max-width: 340px;
     }
 
     .scroll-note {
         margin-top: 55px;
     }
 
-    /* PROMISE */
-
     .promise-grid {
         grid-template-columns: 1fr;
+
         gap: 13px;
+
         margin-top: 42px;
     }
 
@@ -881,8 +868,6 @@ MOBILE RESPONSIVENESS
     .section {
         padding: 90px 22px;
     }
-
-    /* FISH */
 
     .fish-one {
         top: 19%;
@@ -901,7 +886,22 @@ MOBILE RESPONSIVENESS
 }
 
 /* =================================
-REDUCED MOTION
+   TABLET
+================================= */
+
+@media (min-width: 761px) and (max-width: 1000px) {
+
+    .nav {
+        width: calc(100% - 50px);
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 9vw, 85px);
+    }
+}
+
+/* =================================
+   REDUCED MOTION
 ================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -913,6 +913,7 @@ REDUCED MOTION
     *,
     *::before,
     *::after {
+        animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
 }
